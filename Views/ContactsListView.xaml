@@ -1,4 +1,4 @@
-<UserControl x:Class="laba_9_MVVM.Views.ContactsListView"
+﻿<UserControl x:Class="laba_9_MVVM.Views.ContactsListView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
@@ -6,9 +6,34 @@
              mc:Ignorable="d"
              xmlns:vm="clr-namespace:laba_9_MVVM.ViewModels"
              d:DataContext="{d:DesignInstance Type=vm:ContactsListViewModel}">
-	<Grid Margin="10">
-		<!-- Contacts list layout from Lab 10 -->
-		<DataGrid ItemsSource="{Binding Contacts}" AutoGenerateColumns="True"/>
-		<!-- Add/Remove buttons -->
-	</Grid>
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
+            <Button Content="Добавить" Command="{Binding AddContactCommand}" Width="80" Margin="0,0,10,0"/>
+            <Button Content="Удалить" Command="{Binding RemoveContactCommand}" 
+                    CommandParameter="{Binding ElementName=contactsGrid, Path=SelectedItem}" Width="80"/>
+        </StackPanel>
+
+        <DataGrid Grid.Row="1" x:Name="contactsGrid" 
+                  ItemsSource="{Binding Contacts}" 
+                  AutoGenerateColumns="False" 
+                  CanUserAddRows="False" 
+                  CanUserDeleteRows="True"
+                  SelectionMode="Single">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Имя" Binding="{Binding Name, UpdateSourceTrigger=LostFocus}" Width="*"/>
+                <DataGridTextColumn Header="Телефон" Binding="{Binding Phone, UpdateSourceTrigger=LostFocus}" Width="*"/>
+                <DataGridTextColumn Header="ID" Binding="{Binding Id}" IsReadOnly="True" Width="Auto"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,10,0,0" HorizontalAlignment="Right">
+            <Button Content="Сохранить изменения" Command="{Binding SaveChangesCommand}" Width="120"/>
+        </StackPanel>
+    </Grid>
 </UserControl>

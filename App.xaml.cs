@@ -1,8 +1,10 @@
-﻿using System.Windows;
-using Microsoft.Extensions.DependencyInjection;
+﻿using laba_9_MVVM.Data;
 using laba_9_MVVM.Services;
 using laba_9_MVVM.ViewModels;
 using laba_9_MVVM.Views;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
+using System.Windows;
 
 namespace laba_9_MVVM
 {
@@ -21,6 +23,11 @@ namespace laba_9_MVVM
             services.AddSingleton<INavigationService, NavigationService>();
             // Главная ViewModel – единственный экземпляр, контролирует Shell (Singleton)
             services.AddSingleton<MainWindowViewModel>();
+
+            services.AddTransient<PhoneBookContext>();
+
+            // services.AddDbContext<PhoneBookContext>(options =>
+            //    options.UseSqlServer("Data Source=DBSrv\\gor2025;Initial Catalog=PhoneBookDB_VorobevEV_2307a1;Integrated Security=True;TrustServerCertificate=True"));
 
             // Остальные ViewModels создаются каждый раз при навигации (Transient)
             services.AddTransient<ContactsListViewModel>();

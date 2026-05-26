@@ -1,27 +1,13 @@
-﻿using laba_9_MVVM.ViewModels;
+﻿using System;
+using System.Collections.Generic;
 
-namespace laba_9_MVVM.Models
+namespace laba_9_MVVM.Models;
+
+public partial class Contact
 {
-    public class Contact : ObservableObject
-    {
-        public string Name { get; set; }
-        public string Phone { get; set; }
+    public int Id { get; set; }
 
-        public Contact(string name, string phone)
-        {
-            Name = name;
-            Phone = phone;
-        }
+    public string Name { get; set; } = null!;
 
-        public bool Validate()
-        {
-            bool isNameValid = !string.IsNullOrWhiteSpace(Name);
-
-            bool isPhoneValid = !string.IsNullOrWhiteSpace(Phone) &&
-                ((Phone.StartsWith("+7") && Phone.Length == 12) ||
-                (Phone.Length == 10));
-
-            return (isNameValid && isPhoneValid);
-        }
-    }
+    public string Phone { get; set; } = null!;
 }

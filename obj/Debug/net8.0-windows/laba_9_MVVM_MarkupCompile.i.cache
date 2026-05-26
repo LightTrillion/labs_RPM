@@ -4,16 +4,16 @@
 winexe
 C#
 .cs
-C:\Users\moder\Source\Repos\labs_RPM_2\obj\Debug\net8.0-windows\
+C:\Users\Vorobevev\Source\Repos\labs_RPM\obj\Debug\net8.0-windows\
 laba_9_MVVM
 none
 false
-TRACE;DEBUG;NET;NET8_0;NETCOREAPP
-C:\Users\moder\Source\Repos\labs_RPM_2\App.xaml
+TRACE;DEBUG;NET;NET8_0;NETCOREAPP;WINDOWS;WINDOWS7_0;NET5_0_OR_GREATER;NET6_0_OR_GREATER;NET7_0_OR_GREATER;NET8_0_OR_GREATER;NETCOREAPP3_0_OR_GREATER;NETCOREAPP3_1_OR_GREATER;WINDOWS7_0_OR_GREATER
+C:\Users\Vorobevev\Source\Repos\labs_RPM\App.xaml
 32082992400
 
-17548540074
-201479004267
+18364740480
+2271130500581
 MainWindow.xaml;Views\AboutView.xaml;Views\ContactsListView.xaml;
 
 False

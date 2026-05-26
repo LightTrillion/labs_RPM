@@ -1,20 +1,24 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\moder\\Source\\Repos\\labs_RPM_2\\laba_9_MVVM.csproj": {}
+    "C:\\Users\\Vorobevev\\Source\\Repos\\labs_RPM\\laba_9_MVVM.csproj": {}
   },
   "projects": {
-    "C:\\Users\\moder\\Source\\Repos\\labs_RPM_2\\laba_9_MVVM.csproj": {
+    "C:\\Users\\Vorobevev\\Source\\Repos\\labs_RPM\\laba_9_MVVM.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\moder\\Source\\Repos\\labs_RPM_2\\laba_9_MVVM.csproj",
+        "projectUniqueName": "C:\\Users\\Vorobevev\\Source\\Repos\\labs_RPM\\laba_9_MVVM.csproj",
         "projectName": "laba_9_MVVM",
-        "projectPath": "C:\\Users\\moder\\Source\\Repos\\labs_RPM_2\\laba_9_MVVM.csproj",
-        "packagesPath": "C:\\Users\\moder\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\moder\\Source\\Repos\\labs_RPM_2\\obj\\",
+        "projectPath": "C:\\Users\\Vorobevev\\Source\\Repos\\labs_RPM\\laba_9_MVVM.csproj",
+        "packagesPath": "C:\\Users\\Vorobevev\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\Vorobevev\\Source\\Repos\\labs_RPM\\obj\\",
         "projectStyle": "PackageReference",
+        "fallbackFolders": [
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+        ],
         "configFilePaths": [
-          "C:\\Users\\moder\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "\\\\iscsi\\profstud\\Vorobevev\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
@@ -22,6 +26,7 @@
         ],
         "sources": {
           "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "C:\\Program Files\\dotnet\\library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
@@ -34,7 +39,13 @@
           "warnAsError": [
             "NU1605"
           ]
-        }
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "9.0.300"
       },
       "frameworks": {
         "net8.0-windows7.0": {
@@ -43,6 +54,30 @@
             "CommunityToolkit.Mvvm": {
               "target": "Package",
               "version": "[8.4.2, )"
+            },
+            "Microsoft.EntityFrameworkCore": {
+              "target": "Package",
+              "version": "[8.0.0, )"
+            },
+            "Microsoft.EntityFrameworkCore.Design": {
+              "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[8.0.0, )"
+            },
+            "Microsoft.EntityFrameworkCore.Relational": {
+              "target": "Package",
+              "version": "[8.0.0, )"
+            },
+            "Microsoft.EntityFrameworkCore.SqlServer": {
+              "target": "Package",
+              "version": "[8.0.0, )"
+            },
+            "Microsoft.EntityFrameworkCore.Tools": {
+              "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[8.0.0, )"
             },
             "Microsoft.Extensions.DependencyInjection": {
               "target": "Package",
@@ -68,7 +103,7 @@
               "privateAssets": "none"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.101/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.309/PortableRuntimeIdentifierGraph.json"
         }
       }
     }
