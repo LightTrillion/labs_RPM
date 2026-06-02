@@ -14,17 +14,19 @@
         </Grid.RowDefinitions>
 
         <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
-            <Button Content="Добавить" Command="{Binding AddContactCommand}" Width="80" Margin="0,0,10,0"/>
-            <Button Content="Удалить" Command="{Binding RemoveContactCommand}" 
-                    CommandParameter="{Binding ElementName=contactsGrid, Path=SelectedItem}" Width="80"/>
+            <Button Content="Добавить" Command="{Binding AddCommand}" Width="80" Margin="0,0,10,0"/>
+            <Button Content="Удалить" Command="{Binding DeleteCommand}" 
+                    CommandParameter="{Binding SelectedItem, ElementName=contactsGrid}" Width="80"/>
+            <Button Content="Обновить" Command="{Binding RefreshCommand}" Width="80" Margin="10,0,0,0"/>
         </StackPanel>
 
         <DataGrid Grid.Row="1" x:Name="contactsGrid" 
                   ItemsSource="{Binding Contacts}" 
                   AutoGenerateColumns="False" 
                   CanUserAddRows="False" 
-                  CanUserDeleteRows="True"
-                  SelectionMode="Single">
+                  CanUserDeleteRows="False"
+                  SelectionMode="Single"
+                  SelectedItem="{Binding SelectedContact}">
             <DataGrid.Columns>
                 <DataGridTextColumn Header="Имя" Binding="{Binding Name, UpdateSourceTrigger=LostFocus}" Width="*"/>
                 <DataGridTextColumn Header="Телефон" Binding="{Binding Phone, UpdateSourceTrigger=LostFocus}" Width="*"/>
@@ -33,7 +35,7 @@
         </DataGrid>
 
         <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,10,0,0" HorizontalAlignment="Right">
-            <Button Content="Сохранить изменения" Command="{Binding SaveChangesCommand}" Width="120"/>
+            <Button Content="Сохранить все изменения" Command="{Binding SaveAllCommand}" Width="140"/>
         </StackPanel>
     </Grid>
 </UserControl>

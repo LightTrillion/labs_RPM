@@ -16,30 +16,27 @@ namespace laba_9_MVVM
         {
             base.OnStartup(e);
 
-            // Настройка DI-контейнера
             var services = new ServiceCollection();
 
-            // Сервис навигации – один на всё приложение (Singleton)
+            // Сервис навигации – Singleton
             services.AddSingleton<INavigationService, NavigationService>();
-            // Главная ViewModel – единственный экземпляр, контролирует Shell (Singleton)
+            // Главная ViewModel – Singleton
             services.AddSingleton<MainWindowViewModel>();
 
-            services.AddTransient<PhoneBookContext>();
+            // Регистрация фабрики контекста БД (обязательно!)
+            services.AddDbContextFactory<PhoneBookContext>(options =>
+                options.UseSqlServer("Data Source=DBSrv\\gor2025;Initial Catalog=PhoneBookDB_VorobevEV_2307a1;Integrated Security=True;TrustServerCertificate=True"));
 
-            // services.AddDbContext<PhoneBookContext>(options =>
-            //    options.UseSqlServer("Data Source=DBSrv\\gor2025;Initial Catalog=PhoneBookDB_VorobevEV_2307a1;Integrated Security=True;TrustServerCertificate=True"));
-
-            // Остальные ViewModels создаются каждый раз при навигации (Transient)
+            // Остальные ViewModels – Transient
             services.AddTransient<ContactsListViewModel>();
+            services.AddTransient<ContactEditViewModel>();
             services.AddTransient<AboutViewModel>();
 
             _serviceProvider = services.BuildServiceProvider();
 
-            // Получаем ShellViewModel
             var mainViewModel = _serviceProvider.GetRequiredService<MainWindowViewModel>();
             var mainWindow = new MainWindow(mainViewModel);
 
-            // После загрузки окна выполняем начальную навигацию
             mainWindow.Loaded += (s, args) =>
             {
                 mainViewModel.Initialize();
