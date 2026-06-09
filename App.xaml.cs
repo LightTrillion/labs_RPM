@@ -1,4 +1,5 @@
-﻿using laba_9_MVVM.Data;
+﻿// C:\Users\Vorobevev\Source\Repos\labs_RPM\App.xaml.cs
+using laba_9_MVVM.Data;
 using laba_9_MVVM.Services;
 using laba_9_MVVM.ViewModels;
 using laba_9_MVVM.Views;
@@ -6,43 +7,35 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using System.Windows;
 
-namespace laba_9_MVVM
+namespace laba_9_MVVM;
+
+public partial class App : Application
 {
-    public partial class App : Application
+    private ServiceProvider _serviceProvider;
+
+    protected override void OnStartup(StartupEventArgs e)
     {
-        private ServiceProvider _serviceProvider;
+        base.OnStartup(e);
 
-        protected override void OnStartup(StartupEventArgs e)
-        {
-            base.OnStartup(e);
+        var services = new ServiceCollection();
 
-            var services = new ServiceCollection();
+        services.AddSingleton<INavigationService, NavigationService>();
+        services.AddSingleton<MainWindowViewModel>();
 
-            // Сервис навигации – Singleton
-            services.AddSingleton<INavigationService, NavigationService>();
-            // Главная ViewModel – Singleton
-            services.AddSingleton<MainWindowViewModel>();
+        // Регистрация фабрики контекста (вместо прямого AddDbContext)
+        services.AddDbContextFactory<PhoneBookContext>(options =>
+            options.UseSqlServer("Data Source=DBSrv\\gor2025;Initial Catalog=PhoneBookDB_VorobevEV_2307a1;Integrated Security=True;TrustServerCertificate=True"));
 
-            // Регистрация фабрики контекста БД (обязательно!)
-            services.AddDbContextFactory<PhoneBookContext>(options =>
-                options.UseSqlServer("Data Source=DBSrv\\gor2025;Initial Catalog=PhoneBookDB_VorobevEV_2307a1;Integrated Security=True;TrustServerCertificate=True"));
+        services.AddTransient<ContactsListViewModel>();
+        services.AddTransient<ContactEditViewModel>();
+        services.AddTransient<AboutViewModel>();
 
-            // Остальные ViewModels – Transient
-            services.AddTransient<ContactsListViewModel>();
-            services.AddTransient<ContactEditViewModel>();
-            services.AddTransient<AboutViewModel>();
+        _serviceProvider = services.BuildServiceProvider();
 
-            _serviceProvider = services.BuildServiceProvider();
+        var mainViewModel = _serviceProvider.GetRequiredService<MainWindowViewModel>();
+        var mainWindow = new MainWindow(mainViewModel);
 
-            var mainViewModel = _serviceProvider.GetRequiredService<MainWindowViewModel>();
-            var mainWindow = new MainWindow(mainViewModel);
-
-            mainWindow.Loaded += (s, args) =>
-            {
-                mainViewModel.Initialize();
-            };
-
-            mainWindow.Show();
-        }
+        mainWindow.Loaded += (s, args) => mainViewModel.Initialize();
+        mainWindow.Show();
     }
 }

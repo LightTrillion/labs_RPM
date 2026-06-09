@@ -10,6 +10,6 @@ namespace laba_9_MVVM.ViewModels
     {
         // Здесь могут быть свойства, например, версия, название.
         public string AppTitle => "Телефонная книга";
-        public string Version => "1.0.0";
+        public string Version => "1.3.0";
     }
 }
